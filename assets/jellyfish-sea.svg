@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <defs>
+    <linearGradient id="oceanBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#050812" />
+      <stop offset="100%" stop-color="#140816" />
+    </linearGradient>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <radialGradient id="bellBright" cx="50%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ffe5ec" stop-opacity="0.98" />
+      <stop offset="52%" stop-color="#ff4d6d" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#c9184a" stop-opacity="0.86" />
+    </radialGradient>
+    <radialGradient id="bellDeep" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffccd5" stop-opacity="0.82" />
+      <stop offset="58%" stop-color="#e63946" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#800f2f" stop-opacity="0.6" />
+    </radialGradient>
+    <g id="jellySprite">
+      <path d="M -9,4 Q -13,18 -7,32" stroke="#ff758f" stroke-width="1.8" fill="none" stroke-linecap="round">
+        <animate attributeName="d" dur="1.9s" repeatCount="indefinite"
+          values="M -9,4 Q -13,18 -7,32; M -9,4 Q -4,18 -11,32; M -9,4 Q -13,18 -7,32" />
+      </path>
+      <path d="M -3,5 Q -6,21 1,38" stroke="#ff4d6d" stroke-width="2" fill="none" stroke-linecap="round">
+        <animate attributeName="d" dur="1.7s" repeatCount="indefinite"
+          values="M -3,5 Q -6,21 1,38; M -3,5 Q 3,21 -4,38; M -3,5 Q -6,21 1,38" />
+      </path>
+      <path d="M 3,5 Q 7,21 -1,38" stroke="#ff4d6d" stroke-width="2" fill="none" stroke-linecap="round">
+        <animate attributeName="d" dur="1.6s" repeatCount="indefinite"
+          values="M 3,5 Q 7,21 -1,38; M 3,5 Q -2,21 5,38; M 3,5 Q 7,21 -1,38" />
+      </path>
+      <path d="M 9,4 Q 13,18 7,32" stroke="#ff758f" stroke-width="1.8" fill="none" stroke-linecap="round">
+        <animate attributeName="d" dur="2.1s" repeatCount="indefinite"
+          values="M 9,4 Q 13,18 7,32; M 9,4 Q 4,18 11,32; M 9,4 Q 13,18 7,32" />
+      </path>
+      <path d="M -16,4 C -16,-15 16,-15 16,4 C 10,8 5,3 0,7 C -5,3 -10,8 -16,4 Z" fill="url(#bellBright)">
+        <animateTransform attributeName="transform" type="scale" dur="1.8s" repeatCount="indefinite"
+          values="1 1; 1.09 0.91; 1 1" />
+      </path>
+      <ellipse cx="-4" cy="-5" rx="4.5" ry="2" fill="#ffffff" opacity="0.45" />
+    </g>
+    <g id="jellyDeep">
+      <path d="M -7,3 Q -10,14 -5,24" stroke="#ff758f" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.7" />
+      <path d="M 0,4 Q 4,16 -2,28" stroke="#ff4d6d" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.75" />
+      <path d="M 7,3 Q 10,14 5,24" stroke="#ff758f" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.7" />
+      <path d="M -12,3 C -12,-11 12,-11 12,3 C 7,6 4,2 0,5 C -4,2 -7,6 -12,3 Z" fill="url(#bellDeep)">
+        <animateTransform attributeName="transform" type="scale" dur="2.2s" repeatCount="indefinite"
+          values="1 1; 1.07 0.93; 1 1" />
+      </path>
+    </g>
+  </defs>
+
+  <rect width="900" height="260" rx="14" fill="url(#oceanBg)" />
+
+  <!-- Ambient glowing plankton / stardust -->
+  <g fill="#ff758f" opacity="0.45">
+    <circle cx="95" cy="48" r="1.5"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="3.4s" repeatCount="indefinite" /></circle>
+    <circle cx="210" cy="195" r="2"><animate attributeName="opacity" values="0.15;0.75;0.15" dur="4.1s" repeatCount="indefinite" /></circle>
+    <circle cx="340" cy="70" r="1.3"><animate attributeName="opacity" values="0.25;0.85;0.25" dur="2.9s" repeatCount="indefinite" /></circle>
+    <circle cx="465" cy="215" r="1.8"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="3.8s" repeatCount="indefinite" /></circle>
+    <circle cx="590" cy="52" r="1.6"><animate attributeName="opacity" values="0.1;0.75;0.1" dur="4.5s" repeatCount="indefinite" /></circle>
+    <circle cx="715" cy="180" r="2.1"><animate attributeName="opacity" values="0.25;0.85;0.25" dur="3.2s" repeatCount="indefinite" /></circle>
+    <circle cx="825" cy="84" r="1.5"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="3.7s" repeatCount="indefinite" /></circle>
+  </g>
+
+  <!-- Deep background jellyfish swarm -->
+  <g opacity="0.65">
+    <g>
+      <animateMotion dur="24s" begin="-4s" repeatCount="indefinite" rotate="auto"
+        path="M -60,70 Q 220,25 450,80 T 960,65" />
+      <g transform="rotate(90) scale(0.75)"><use href="#jellyDeep" /></g>
+    </g>
+    <g>
+      <animateMotion dur="28s" begin="-12s" repeatCount="indefinite" rotate="auto"
+        path="M 960,185 Q 680,145 450,195 T -60,175" />
+      <g transform="rotate(90) scale(0.7)"><use href="#jellyDeep" /></g>
+    </g>
+    <g>
+      <animateMotion dur="22s" begin="-16s" repeatCount="indefinite" rotate="auto"
+        path="M -60,210 Q 260,165 520,220 T 960,190" />
+      <g transform="rotate(90) scale(0.8)"><use href="#jellyDeep" /></g>
+    </g>
+    <g>
+      <animateMotion dur="26s" begin="-8s" repeatCount="indefinite" rotate="auto"
+        path="M 960,55 Q 640,105 380,45 T -60,85" />
+      <g transform="rotate(90) scale(0.68)"><use href="#jellyDeep" /></g>
+    </g>
+  </g>
+
+  <!-- Foreground luminous crimson jellyfish sea -->
+  <g filter="url(#softGlow)">
+    <g>
+      <animateMotion dur="15s" begin="-2s" repeatCount="indefinite" rotate="auto"
+        path="M -60,125 Q 225,35 450,125 T 960,125" />
+      <g transform="rotate(90) scale(1.18)"><use href="#jellySprite" /></g>
+    </g>
+    <g>
+      <animateMotion dur="18s" begin="-9s" repeatCount="indefinite" rotate="auto"
+        path="M -60,185 Q 240,105 490,180 T 960,165" />
+      <g transform="rotate(90) scale(0.95)"><use href="#jellySprite" /></g>
+    </g>
+    <g>
+      <animateMotion dur="19s" begin="-5s" repeatCount="indefinite" rotate="auto"
+        path="M 960,95 Q 690,175 430,90 T -60,120" />
+      <g transform="rotate(90) scale(1.05)"><use href="#jellySprite" /></g>
+    </g>
+    <g>
+      <animateMotion dur="14s" begin="-11s" repeatCount="indefinite" rotate="auto"
+        path="M -60,65 Q 270,130 540,65 T 960,90" />
+      <g transform="rotate(90) scale(0.88)"><use href="#jellySprite" /></g>
+    </g>
+    <g>
+      <animateMotion dur="21s" begin="-14s" repeatCount="indefinite" rotate="auto"
+        path="M 960,210 Q 650,145 360,210 T -60,185" />
+      <g transform="rotate(90) scale(0.92)"><use href="#jellySprite" /></g>
+    </g>
+    <g>
+      <animateMotion dur="16.5s" begin="-6s" repeatCount="indefinite" rotate="auto"
+        path="M -60,150 Q 210,225 480,145 T 960,175" />
+      <g transform="rotate(90) scale(0.82)"><use href="#jellySprite" /></g>
+    </g>
+  </g>
+</svg>
