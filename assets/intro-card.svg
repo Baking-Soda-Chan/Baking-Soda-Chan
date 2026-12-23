@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="124" viewBox="0 0 960 124">
+  <rect x="0.5" y="0.5" width="959" height="123" rx="6" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.32" />
+  <!-- Top Accent Hairline -->
+  <rect x="0" y="0" width="960" height="2" fill="#C1121F" opacity="0.85" />
+
+  <!-- Column Dividers -->
+  <line x1="240" y1="26" x2="240" y2="98" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1" />
+  <line x1="480" y1="26" x2="480" y2="98" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1" />
+  <line x1="720" y1="26" x2="720" y2="98" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1" />
+
+  <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+    <!-- Domain 01 -->
+    <text x="32" y="42" font-size="10" font-weight="700" letter-spacing="2.4" fill="#E63946">01 · FOCUS</text>
+    <text x="32" y="69" font-size="16" font-weight="700" fill="#FFFFFF">Embedded Systems</text>
+    <text x="32" y="90" font-size="12" fill="#A1A1AA">ESP32 · STM32 · Bare-Metal</text>
+
+    <!-- Domain 02 -->
+    <text x="272" y="42" font-size="10" font-weight="700" letter-spacing="2.4" fill="#E63946">02 · ARCHITECTURE</text>
+    <text x="272" y="69" font-size="16" font-weight="700" fill="#FFFFFF">IoT &amp; Cloud OTA</text>
+    <text x="272" y="90" font-size="12" fill="#A1A1AA">Edge Telemetry · Firmware</text>
+
+    <!-- Domain 03 -->
+    <text x="512" y="42" font-size="10" font-weight="700" letter-spacing="2.4" fill="#E63946">03 · SYSTEMS</text>
+    <text x="512" y="69" font-size="16" font-weight="700" fill="#FFFFFF">Firmware &amp; C / C++</text>
+    <text x="512" y="90" font-size="12" fill="#A1A1AA">Real-Time Control · Drivers</text>
+
+    <!-- Domain 04 -->
+    <text x="752" y="42" font-size="10" font-weight="700" letter-spacing="2.4" fill="#E63946">04 · BASE</text>
+    <text x="752" y="69" font-size="16" font-weight="700" fill="#FFFFFF">Vietnam · KMA</text>
+    <text x="752" y="90" font-size="12" fill="#A1A1AA">Software Engineer</text>
+  </g>
+</svg>

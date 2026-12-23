@@ -1,57 +1,63 @@
-import { Download } from 'lucide-react';
+import { Check, Code2, Copy } from 'lucide-react';
 import { PROFILE_INFO } from '../data/profile';
 
 interface TopBarProps {
+  copiedReadme: boolean;
+  onCopyReadme: () => void;
   onOpenSvgModal: () => void;
-  onSummonBurst: () => void;
-  onDownloadSvg: () => void;
 }
 
-export function TopBar({ onOpenSvgModal, onSummonBurst, onDownloadSvg }: TopBarProps) {
+export function TopBar({ copiedReadme, onCopyReadme, onOpenSvgModal }: TopBarProps) {
   return (
-    <header className="pointer-events-auto sticky top-0 z-30 border-b border-white/8 bg-[#050812]/88">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6">
+    <header className="sticky top-0 z-30 border-b border-[#E63946]/25 bg-[#0D0D0F]/95">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-6 px-6">
         <a
           href="#top"
-          className="font-display text-lg font-semibold tracking-tight text-[#F0F6FC] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E63946]"
+          className="inline-flex items-center gap-2.5 font-display text-sm font-bold tracking-[0.22em] text-white uppercase whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E63946]"
         >
-          {PROFILE_INFO.name}
+          <span className="h-2 w-2 rotate-45 bg-[#E63946]" aria-hidden="true" />
+          <span>{PROFILE_INFO.name}</span>
         </a>
 
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#C9D1D9]"
+          className="hidden md:flex items-center gap-7 text-xs font-semibold tracking-[0.18em] text-[#A1A1AA] uppercase"
         >
-          <button
-            type="button"
-            onClick={onSummonBurst}
-            className="whitespace-nowrap shrink-0 py-1 transition-colors hover:text-white cursor-pointer"
-          >
-            Jellyfish Sea
-          </button>
-          <a
-            href="#kana"
-            className="whitespace-nowrap shrink-0 py-1 transition-colors hover:text-white"
-          >
-            Arima Kana
+          <a href="#stack" className="whitespace-nowrap shrink-0 py-1 transition-colors hover:text-white">
+            Stack
           </a>
+          <a href="#work" className="whitespace-nowrap shrink-0 py-1 transition-colors hover:text-white">
+            Work
+          </a>
+          <a href="#analytics" className="whitespace-nowrap shrink-0 py-1 transition-colors hover:text-white">
+            Analytics
+          </a>
+          <a href="#contact" className="whitespace-nowrap shrink-0 py-1 transition-colors hover:text-white">
+            Contact
+          </a>
+        </nav>
+
+        <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onOpenSvgModal}
-            className="whitespace-nowrap shrink-0 py-1 transition-colors hover:text-white cursor-pointer"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded border border-white/15 bg-transparent px-3 py-1.5 text-xs font-medium text-[#D4D4D8] transition-colors hover:border-[#E63946]/60 hover:text-white whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E63946]"
           >
-            Contribution SVG
+            <Code2 className="h-3.5 w-3.5 text-[#E63946]" aria-hidden="true" />
+            <span>SVG Studio</span>
           </button>
-        </nav>
 
-        <div className="flex items-center shrink-0">
           <button
             type="button"
-            onClick={onDownloadSvg}
-            className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#E63946] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#D62839] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF758F]"
+            onClick={onCopyReadme}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded bg-[#E63946] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#C1121F] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            <span>Download SVG</span>
+            {copiedReadme ? (
+              <Check className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            <span>{copiedReadme ? 'Copied' : 'Copy README'}</span>
           </button>
         </div>
       </div>

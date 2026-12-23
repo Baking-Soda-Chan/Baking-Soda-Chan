@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="250" viewBox="0 0 460 250">
+  <defs>
+    <linearGradient id="topBg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16090B" />
+      <stop offset="100%" stop-color="#0D0D0F" />
+    </linearGradient>
+    <pattern id="grid3" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="459" height="249" rx="8" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.38" />
+  <rect x="1" y="1" width="458" height="132" rx="7" fill="url(#topBg3)" />
+  <rect x="1" y="1" width="458" height="132" rx="7" fill="url(#grid3)" />
+  <line x1="1" y1="133" x2="459" y2="133" stroke="#E63946" stroke-opacity="0.28" stroke-width="1" />
+
+  <!-- IoT Safety Sensor Radar Schematic -->
+  <g font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif">
+    <text x="20" y="24" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#E63946">03 · IOT SAFETY SYSTEM</text>
+    <text x="440" y="24" text-anchor="end" font-size="9.5" font-weight="600" letter-spacing="1.6" fill="#A1A1AA">REAL-TIME ALERT</text>
+
+    <!-- Cabin Occupancy Sensor Rings -->
+    <circle cx="96" cy="78" r="34" fill="none" stroke="#E63946" stroke-opacity="0.28" stroke-width="1" />
+    <circle cx="96" cy="78" r="22" fill="none" stroke="#E63946" stroke-opacity="0.52" stroke-width="1" />
+    <circle cx="96" cy="78" r="9" fill="#E63946" fill-opacity="0.25" stroke="#E63946" stroke-width="1.2" />
+    <circle cx="96" cy="78" r="3" fill="#FFFFFF" />
+
+    <!-- Signal Path -->
+    <line x1="134" y1="78" x2="184" y2="78" stroke="#E63946" stroke-width="1.4" stroke-dasharray="4 3" />
+    <rect x="186" y="54" width="104" height="48" rx="4" fill="#1C0A0D" stroke="#E63946" stroke-width="1.2" />
+    <text x="238" y="75" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">PRESENCE MCU</text>
+    <text x="238" y="91" text-anchor="middle" font-size="9" fill="#A1A1AA">Cabin Monitor</text>
+
+    <line x1="290" y1="78" x2="332" y2="78" stroke="#E63946" stroke-width="1.4" />
+    <polygon points="332,78 325,74 325,82" fill="#E63946" />
+
+    <rect x="334" y="54" width="98" height="48" rx="4" fill="#0D0D0F" stroke="#FFFFFF" stroke-opacity="0.24" />
+    <text x="383" y="75" text-anchor="middle" font-size="10.5" font-weight="700" fill="#E63946">ALERT</text>
+    <text x="383" y="91" text-anchor="middle" font-size="9" fill="#D4D4D8">Driver Notify</text>
+
+    <!-- Card Metadata Footer -->
+    <text x="22" y="164" font-size="16" font-weight="700" fill="#FFFFFF">School Bus Safety IoT Alert</text>
+    <text x="22" y="187" font-size="12" fill="#A1A1AA">Passenger presence detection and automated safety warning system.</text>
+
+    <rect x="22" y="206" width="42" height="22" rx="3" fill="#1A0B0E" stroke="#E63946" stroke-opacity="0.5" />
+    <text x="43" y="221" text-anchor="middle" font-size="10" font-weight="600" fill="#FFFFFF">IoT</text>
+
+    <rect x="72" y="206" width="74" height="22" rx="3" fill="#141418" stroke="#FFFFFF" stroke-opacity="0.16" />
+    <text x="109" y="221" text-anchor="middle" font-size="10" font-weight="600" fill="#D4D4D8">Embedded</text>
+
+    <rect x="154" y="206" width="60" height="22" rx="3" fill="#141418" stroke="#FFFFFF" stroke-opacity="0.16" />
+    <text x="184" y="221" text-anchor="middle" font-size="10" font-weight="600" fill="#D4D4D8">Sensors</text>
+
+    <text x="438" y="221" text-anchor="end" font-size="10.5" font-weight="600" fill="#E63946">VIEW REPO →</text>
+  </g>
+</svg>

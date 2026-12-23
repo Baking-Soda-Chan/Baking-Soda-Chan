@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="36" viewBox="0 0 960 36">
+  <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+    <rect x="0" y="10" width="3" height="16" fill="#E63946" />
+    <text x="14" y="22" font-size="11" font-weight="700" letter-spacing="2.8" fill="#E63946">02</text>
+    <text x="40" y="22" font-size="11" font-weight="700" letter-spacing="3.2" fill="#FFFFFF">SELECTED WORK</text>
+    <line x1="202" y1="18" x2="934" y2="18" stroke="#E63946" stroke-opacity="0.30" stroke-width="1" />
+    <path d="M 948,12 L 949.6,16.4 L 954,18 L 949.6,19.6 L 948,24 L 946.4,19.6 L 942,18 L 946.4,16.4 Z" fill="#E63946" />
+  </g>
+</svg>

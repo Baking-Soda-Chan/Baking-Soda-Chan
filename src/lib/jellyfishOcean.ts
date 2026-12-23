@@ -1,4 +1,13 @@
-export type OceanPaletteId = 'kana-red' | 'ocean-cyan' | 'sakura-glow';
+export type OceanPaletteId = 'starlight-reef' | 'kana-red' | 'ocean-cyan' | 'sakura-glow';
+
+export interface JellyfishSpeciesColors {
+  bellCore: string;
+  bellMid: string;
+  bellEdge: string;
+  tentaclePrimary: string;
+  tentacleSecondary: string;
+  glowRgb: string;
+}
 
 export interface OceanPalette {
   id: OceanPaletteId;
@@ -12,37 +21,134 @@ export interface OceanPalette {
   glowRgb: string;
   sparkColors: string[];
   bgTop: string;
+  bgMid: string;
   bgBottom: string;
+  auroraPrimaryRgb: string;
+  auroraSecondaryRgb: string;
+  variants: JellyfishSpeciesColors[];
 }
 
 export const OCEAN_PALETTES: Record<OceanPaletteId, OceanPalette> = {
+  'starlight-reef': {
+    id: 'starlight-reef',
+    name: 'Starlight',
+    accent: '#FF2E63',
+    bellCore: '#FFF0F5',
+    bellMid: '#FF2E63',
+    bellEdge: '#C9184A',
+    tentaclePrimary: '#FFD166',
+    tentacleSecondary: '#FF6B9D',
+    glowRgb: '255, 46, 99',
+    sparkColors: ['#FFD166', '#00F5D4', '#FF6B9D', '#FFFFFF'],
+    bgTop: '#071130',
+    bgMid: '#120D38',
+    bgBottom: '#260829',
+    auroraPrimaryRgb: '0, 245, 212',
+    auroraSecondaryRgb: '255, 46, 99',
+    variants: [
+      {
+        bellCore: '#FFF0F5',
+        bellMid: '#FF2E63',
+        bellEdge: '#B51748',
+        tentaclePrimary: '#FF8FAB',
+        tentacleSecondary: '#FFD166',
+        glowRgb: '255, 46, 99',
+      },
+      {
+        bellCore: '#E6FFFF',
+        bellMid: '#00F5D4',
+        bellEdge: '#0284C7',
+        tentaclePrimary: '#72EFDD',
+        tentacleSecondary: '#38BDF8',
+        glowRgb: '0, 245, 212',
+      },
+      {
+        bellCore: '#FFFBEB',
+        bellMid: '#FFB703',
+        bellEdge: '#FB5607',
+        tentaclePrimary: '#FFD166',
+        tentacleSecondary: '#FF8FAB',
+        glowRgb: '255, 209, 102',
+      },
+      {
+        bellCore: '#FAF5FF',
+        bellMid: '#C77DFF',
+        bellEdge: '#7209B7',
+        tentaclePrimary: '#E0AAFF',
+        tentacleSecondary: '#00F5D4',
+        glowRgb: '199, 125, 255',
+      },
+    ],
+  },
   'kana-red': {
     id: 'kana-red',
     name: 'Kana Red',
-    accent: '#E63946',
+    accent: '#FF2E63',
     bellCore: '#FFE5EC',
     bellMid: '#FF4D6D',
     bellEdge: '#C9184A',
-    tentaclePrimary: '#FF758F',
-    tentacleSecondary: '#FF4D6D',
-    glowRgb: '230, 57, 70',
-    sparkColors: ['#FFE5EC', '#FF758F', '#FF4D6D', '#E63946'],
-    bgTop: '#050812',
-    bgBottom: '#120814',
+    tentaclePrimary: '#FF8FAB',
+    tentacleSecondary: '#FFD166',
+    glowRgb: '255, 46, 99',
+    sparkColors: ['#FFE5EC', '#FFD166', '#FF4D6D', '#FF2E63'],
+    bgTop: '#0A071C',
+    bgMid: '#170822',
+    bgBottom: '#29071A',
+    auroraPrimaryRgb: '255, 46, 99',
+    auroraSecondaryRgb: '255, 209, 102',
+    variants: [
+      {
+        bellCore: '#FFF0F3',
+        bellMid: '#FF2E63',
+        bellEdge: '#A4133C',
+        tentaclePrimary: '#FF8FAB',
+        tentacleSecondary: '#FF4D6D',
+        glowRgb: '255, 46, 99',
+      },
+      {
+        bellCore: '#FFF8E7',
+        bellMid: '#FF6B9D',
+        bellEdge: '#C9184A',
+        tentaclePrimary: '#FFD166',
+        tentacleSecondary: '#FF8FAB',
+        glowRgb: '255, 107, 157',
+      },
+    ],
   },
   'ocean-cyan': {
     id: 'ocean-cyan',
     name: 'Ocean Cyan',
-    accent: '#38BDF8',
-    bellCore: '#E0F2FE',
-    bellMid: '#38BDF8',
+    accent: '#00F5D4',
+    bellCore: '#E0FFFF',
+    bellMid: '#00F5D4',
     bellEdge: '#0284C7',
-    tentaclePrimary: '#7DD3FC',
+    tentaclePrimary: '#72EFDD',
     tentacleSecondary: '#38BDF8',
-    glowRgb: '56, 189, 248',
-    sparkColors: ['#E0F2FE', '#7DD3FC', '#38BDF8', '#0EA5E9'],
-    bgTop: '#040914',
-    bgBottom: '#071828',
+    glowRgb: '0, 245, 212',
+    sparkColors: ['#E0FFFF', '#00F5D4', '#38BDF8', '#C77DFF'],
+    bgTop: '#041226',
+    bgMid: '#06203A',
+    bgBottom: '#0A1032',
+    auroraPrimaryRgb: '0, 245, 212',
+    auroraSecondaryRgb: '56, 189, 248',
+    variants: [
+      {
+        bellCore: '#E6FFFF',
+        bellMid: '#00F5D4',
+        bellEdge: '#0369A1',
+        tentaclePrimary: '#72EFDD',
+        tentacleSecondary: '#38BDF8',
+        glowRgb: '0, 245, 212',
+      },
+      {
+        bellCore: '#EFF6FF',
+        bellMid: '#38BDF8',
+        bellEdge: '#4F46E5',
+        tentaclePrimary: '#93C5FD',
+        tentacleSecondary: '#C77DFF',
+        glowRgb: '56, 189, 248',
+      },
+    ],
   },
   'sakura-glow': {
     id: 'sakura-glow',
@@ -52,11 +158,32 @@ export const OCEAN_PALETTES: Record<OceanPaletteId, OceanPalette> = {
     bellMid: '#F472B6',
     bellEdge: '#DB2777',
     tentaclePrimary: '#F9A8D4',
-    tentacleSecondary: '#EC4899',
+    tentacleSecondary: '#FFD166',
     glowRgb: '244, 114, 182',
-    sparkColors: ['#FCE7F3', '#F9A8D4', '#F472B6', '#FB7185'],
-    bgTop: '#080614',
-    bgBottom: '#180A1C',
+    sparkColors: ['#FCE7F3', '#FFD166', '#F472B6', '#C77DFF'],
+    bgTop: '#120826',
+    bgMid: '#210B32',
+    bgBottom: '#2B0C26',
+    auroraPrimaryRgb: '244, 114, 182',
+    auroraSecondaryRgb: '199, 125, 255',
+    variants: [
+      {
+        bellCore: '#FDF2F8',
+        bellMid: '#F472B6',
+        bellEdge: '#BE185D',
+        tentaclePrimary: '#FBCFE8',
+        tentacleSecondary: '#FFD166',
+        glowRgb: '244, 114, 182',
+      },
+      {
+        bellCore: '#FAF5FF',
+        bellMid: '#C77DFF',
+        bellEdge: '#7E22CE',
+        tentaclePrimary: '#E9D5FF',
+        tentacleSecondary: '#F472B6',
+        glowRgb: '199, 125, 255',
+      },
+    ],
   },
 };
 

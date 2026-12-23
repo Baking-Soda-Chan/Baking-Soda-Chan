@@ -190,6 +190,8 @@ async function createApp() {
     }
   });
 
+  app.use('/assets', express.static(path.join(__dirname, 'assets')));
+
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.join(__dirname, 'dist');
     app.use(express.static(distDir));

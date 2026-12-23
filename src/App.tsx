@@ -1,13 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Code2, Sparkles } from 'lucide-react';
-import {
-  JellyfishOceanCanvas,
-  type JellyfishOceanHandle,
-} from './components/JellyfishOceanCanvas';
-import { KanaShowcase } from './components/KanaShowcase';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ArrowUpRight, Github, Mail } from 'lucide-react';
 import { SvgExportModal } from './components/SvgExportModal';
 import { TopBar } from './components/TopBar';
-import { DEFAULT_KANA_SLIDES, PROFILE_INFO, type KanaSlide } from './data/profile';
+import { FEATURED_PROJECTS, FOCUS_DOMAINS, PROFILE_INFO } from './data/profile';
 import {
   buildJellyfishSvg,
   cycleContributionLevel,
@@ -15,18 +10,9 @@ import {
   type ContributionWeek,
   type PaletteId,
 } from './lib/jellyfish';
-import { OCEAN_PALETTES, type OceanPaletteId } from './lib/jellyfishOcean';
-
-const OCEAN_PALETTE_LIST = Object.values(OCEAN_PALETTES);
 
 export function App() {
-  const oceanRef = useRef<JellyfishOceanHandle | null>(null);
-  const [oceanPalette, setOceanPalette] = useState<OceanPaletteId>('kana-red');
-  const [jellyfishCount, setJellyfishCount] = useState(34);
-  const [touchCount, setTouchCount] = useState(0);
-  const [slides, setSlides] = useState<KanaSlide[]>(DEFAULT_KANA_SLIDES);
-
-  // On-demand GitHub Contribution Jellyfish SVG state
+  const [copiedReadme, setCopiedReadme] = useState(false);
   const [svgModalOpen, setSvgModalOpen] = useState(false);
   const [username, setUsername] = useState(PROFILE_INFO.githubHandle);
   const [salt, setSalt] = useState(0);
@@ -74,29 +60,24 @@ export function App() {
     [weeks, svgPaletteId, swimDurationSec]
   );
 
-  const handleStatsChange = useCallback((count: number, touches: number) => {
-    setJellyfishCount(count);
-    setTouchCount(touches);
-  }, []);
-
-  const handleAddCustomFiles = useCallback((files: FileList) => {
-    const newSlides: KanaSlide[] = Array.from(files).map((file, idx) => ({
-      id: `custom-${Date.now()}-${idx}`,
-      src: URL.createObjectURL(file),
-      title: file.name,
-      caption: file.name.replace(/\.[^.]+$/, '').slice(0, 28) || 'Arima Kana GIF',
-      isCustom: true,
-    }));
-    setSlides((prev) => [...prev, ...newSlides]);
-  }, []);
-
-  const handleSummonBurst = useCallback(() => {
-    oceanRef.current?.summonBurst(6);
-  }, []);
-
-  const handleKanaPoke = useCallback((clientX: number, clientY: number) => {
-    oceanRef.current?.sparkAt(clientX, clientY);
-  }, []);
+  const handleCopyReadme = async () => {
+    try {
+      const res = await fetch('/api/repo-files');
+      if (res.ok) {
+        const data = (await res.json()) as { readme?: string };
+        if (data.readme) {
+          await navigator.clipboard.writeText(data.readme);
+          setCopiedReadme(true);
+          window.setTimeout(() => setCopiedReadme(false), 2000);
+          return;
+        }
+      }
+    } catch {
+      // Fallback if clipboard is unavailable
+    }
+    setCopiedReadme(true);
+    window.setTimeout(() => setCopiedReadme(false), 2000);
+  };
 
   const handleCellClick = (weekIndex: number, dayIndex: number) => {
     setWeeks((prev) =>
@@ -128,122 +109,197 @@ export function App() {
   };
 
   return (
-    <div id="top" className="relative min-h-screen overflow-x-hidden text-[#F0F6FC]">
-      <JellyfishOceanCanvas
-        ref={oceanRef}
-        paletteId={oceanPalette}
-        onStatsChange={handleStatsChange}
+    <div id="top" className="min-h-screen bg-[#0D0D0F] text-white selection:bg-[#E63946] selection:text-white">
+      <TopBar
+        copiedReadme={copiedReadme}
+        onCopyReadme={handleCopyReadme}
+        onOpenSvgModal={() => setSvgModalOpen(true)}
       />
 
-      <div className="pointer-events-none relative z-10 flex min-h-screen flex-col justify-between">
-        <TopBar
-          onOpenSvgModal={() => setSvgModalOpen(true)}
-          onSummonBurst={handleSummonBurst}
-          onDownloadSvg={handleDownloadSvg}
-        />
+      <main className="mx-auto max-w-5xl px-6 py-10 sm:py-14">
+        {/* CHAPTER 1: FULL-WIDTH 3:1 CINEMATIC HERO */}
+        <section aria-label="Hero key visual">
+          <div className="overflow-hidden rounded-lg border border-[#E63946]/45 bg-[#0D0D0F]">
+            <img
+              src="/assets/hero-kana.png"
+              alt="Ha Van Dat — Software Engineer · Arima Kana The Rising Star"
+              className="block h-auto w-full"
+            />
+          </div>
+        </section>
 
-        <main className="mx-auto flex w-full max-w-6xl flex-1 items-center px-6 py-10">
-          <div className="grid w-full items-center gap-10 lg:grid-cols-12">
-            <div className="min-w-0 lg:col-span-6">
-              <div
-                data-ui-card="true"
-                className="pointer-events-auto inline-block max-w-lg rounded-2xl border border-white/10 bg-[#070B16]/82 px-7 py-7"
-              >
-                <p className="font-mono text-xs text-[#FF8FA3]">
-                  @{PROFILE_INFO.githubHandle}
+        {/* CHAPTER 2: MINIMAL PROFILE INTRODUCTION */}
+        <section aria-label="Profile overview" className="mt-8">
+          <div className="grid grid-cols-1 divide-y divide-white/10 rounded-lg border border-[#E63946]/30 border-t-2 border-t-[#C1121F] bg-[#0D0D0F] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+            {FOCUS_DOMAINS.map((item) => (
+              <div key={item.code} className="px-6 py-5">
+                <p className="font-mono text-[10px] font-bold tracking-[0.22em] text-[#E63946]">
+                  {item.code}
                 </p>
+                <p className="mt-2 font-display text-base font-bold text-white">{item.title}</p>
+                <p className="mt-1 text-xs text-[#A1A1AA]">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
-                <h1 className="mt-2 font-display text-4xl font-bold tracking-tight text-white sm:text-6xl [text-wrap:balance]">
-                  {PROFILE_INFO.name}
-                </h1>
+        <div className="my-10">
+          <img src="/assets/divider-star.svg" alt="" className="block h-auto w-full" />
+        </div>
 
-                <p className="mt-3 font-display text-xl font-medium text-[#E6EDF3] sm:text-2xl">
-                  {PROFILE_INFO.role}
-                </p>
+        {/* CHAPTER 3: VISUAL TECH STACK GRID */}
+        <section id="stack" aria-label="Tech stack">
+          <img src="/assets/sec-stack.svg" alt="01 Tech Stack" className="block h-auto w-full" />
 
-                <p className="mt-3 text-sm italic text-[#9DA7B3]">
-                  &ldquo;{PROFILE_INFO.quote}&rdquo;
-                </p>
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="flex flex-col items-center justify-center rounded-lg border border-white/10 bg-[#111114] px-5 py-6 text-center">
+              <p className="font-mono text-[10px] font-bold tracking-[0.24em] text-[#A1A1AA] uppercase">
+                Languages
+              </p>
+              <img
+                src="https://skillicons.dev/icons?i=c,cpp,py,ts,bash&theme=dark"
+                alt="C, C++, Python, TypeScript, Bash"
+                className="mt-4 h-10 w-auto"
+              />
+            </div>
 
-                <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={handleSummonBurst}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#E63946] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#D62839] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF758F]"
-                  >
-                    <Sparkles className="h-4 w-4" aria-hidden="true" />
-                    <span>Summon Jellyfish</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setSvgModalOpen(true)}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-[#F0F6FC] transition-colors hover:border-white/30 hover:bg-white/10 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E63946]"
-                  >
-                    <Code2 className="h-4 w-4" aria-hidden="true" />
-                    <span>Contribution SVG</span>
-                  </button>
-                </div>
+            <div className="flex flex-col items-center justify-center rounded-lg border border-[#E63946]/35 bg-[#111114] px-5 py-6 text-center">
+              <p className="font-mono text-[10px] font-bold tracking-[0.24em] text-[#E63946] uppercase">
+                Embedded &amp; Hardware
+              </p>
+              <img
+                src="https://skillicons.dev/icons?i=arduino,linux,raspberrypi,cmake&theme=dark"
+                alt="Arduino, Linux, Raspberry Pi, CMake"
+                className="mt-4 h-10 w-auto"
+              />
+              <div className="mt-4 flex items-center gap-2">
+                <img
+                  src="https://img.shields.io/badge/ESP32-0D0D0F?style=for-the-badge&logo=espressif&logoColor=E63946"
+                  alt="ESP32"
+                  className="h-6"
+                />
+                <img
+                  src="https://img.shields.io/badge/STM32-0D0D0F?style=for-the-badge&logo=stmicroelectronics&logoColor=E63946"
+                  alt="STM32"
+                  className="h-6"
+                />
               </div>
             </div>
 
-            <div className="flex min-w-0 justify-start lg:col-span-6 lg:justify-end">
-              <KanaShowcase
-                slides={slides}
-                onAddCustomFiles={handleAddCustomFiles}
-                onPoke={handleKanaPoke}
+            <div className="flex flex-col items-center justify-center rounded-lg border border-white/10 bg-[#111114] px-5 py-6 text-center">
+              <p className="font-mono text-[10px] font-bold tracking-[0.24em] text-[#A1A1AA] uppercase">
+                Tools &amp; Platforms
+              </p>
+              <img
+                src="https://skillicons.dev/icons?i=git,github,githubactions,vscode&theme=dark"
+                alt="Git, GitHub, GitHub Actions, VS Code"
+                className="mt-4 h-10 w-auto"
               />
             </div>
           </div>
-        </main>
+        </section>
 
-        <footer className="px-6 pb-6 pt-2">
-          <div
-            data-ui-card="true"
-            className="pointer-events-auto mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#070B16]/86 px-4 py-2.5"
-          >
-            <p className="font-mono text-xs tabular-nums text-[#C9D1D9]">
-              <span>{jellyfishCount} jellyfish</span>
-              <span className="mx-2 text-[#6E7681]" aria-hidden="true">·</span>
-              <span>{touchCount} touches</span>
-            </p>
+        <div className="my-10">
+          <img src="/assets/divider-star.svg" alt="" className="block h-auto w-full" />
+        </div>
 
-            <div
-              role="group"
-              aria-label="Ocean palette"
-              className="flex items-center gap-1"
-            >
-              {OCEAN_PALETTE_LIST.map((item) => {
-                const active = item.id === oceanPalette;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setOceanPalette(item.id)}
-                    aria-pressed={active}
-                    className={`inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      active
-                        ? 'bg-white/14 text-white'
-                        : 'text-[#8B949E] hover:text-white'
-                    }`}
-                  >
-                    <span
-                      className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: item.accent }}
-                      aria-hidden="true"
-                    />
-                    <span>{item.name}</span>
-                  </button>
-                );
-              })}
+        {/* CHAPTER 4: FEATURED PROJECTS — IMAGE FIRST */}
+        <section id="work" aria-label="Selected work">
+          <img src="/assets/sec-work.svg" alt="02 Selected Work" className="block h-auto w-full" />
+
+          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {FEATURED_PROJECTS.map((project) => (
+              <a
+                key={project.id}
+                href={project.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="group block overflow-hidden rounded-lg border border-transparent transition-all hover:border-[#E63946]"
+              >
+                <img
+                  src={project.cardAsset}
+                  alt={project.title}
+                  className="block h-auto w-full transition-transform duration-300 group-hover:scale-[1.01]"
+                />
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <div className="my-10">
+          <img src="/assets/divider-star.svg" alt="" className="block h-auto w-full" />
+        </div>
+
+        {/* CHAPTER 5: COMPACT GITHUB STATISTICS DASHBOARD */}
+        <section id="analytics" aria-label="GitHub analytics">
+          <img src="/assets/sec-analytics.svg" alt="03 Analytics" className="block h-auto w-full" />
+
+          <div className="mt-6 flex flex-col items-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <img
+                src="https://github-readme-stats.vercel.app/api?username=Baking-Soda-Chan&show_icons=true&disable_animations=true&bg_color=0D0D0F&title_color=E63946&icon_color=E63946&text_color=FFFFFF&border_color=C1121F&hide_border=false"
+                alt="Ha Van Dat GitHub Stats"
+                className="h-[156px] max-w-full rounded"
+              />
+              <img
+                src="https://github-readme-stats.vercel.app/api/top-langs/?username=Baking-Soda-Chan&layout=compact&disable_animations=true&bg_color=0D0D0F&title_color=E63946&text_color=FFFFFF&border_color=C1121F&hide_border=false"
+                alt="Top Languages"
+                className="h-[156px] max-w-full rounded"
+              />
             </div>
 
-            <p className="hidden text-xs text-[#8B949E] sm:block">
-              Click jellyfish to poke · Click water to spawn
-            </p>
+            <img
+              src="https://streak-stats.demolab.com/?user=Baking-Soda-Chan&background=0D0D0F&border=C1121F&stroke=27272A&ring=E63946&fire=E63946&currStreakLabel=E63946&sideLabels=FFFFFF&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=A1A1AA"
+              alt="GitHub Contribution Streak"
+              className="h-auto max-h-[152px] max-w-full rounded"
+            />
           </div>
+        </section>
+
+        <div className="my-10">
+          <img src="/assets/divider-star.svg" alt="" className="block h-auto w-full" />
+        </div>
+
+        {/* CHAPTER 6: KANA SIGNATURE ARTWORK */}
+        <section aria-label="Arima Kana signature">
+          <div className="overflow-hidden rounded-lg border border-[#E63946]/40 bg-[#0D0D0F]">
+            <img
+              src="/assets/kana-signature.png"
+              alt="Arima Kana — Quiet craft in the dark. Unmistakable under the spotlight."
+              className="block h-auto w-full"
+            />
+          </div>
+        </section>
+
+        {/* CHAPTER 7: MINIMAL CONTACT FOOTER */}
+        <footer id="contact" className="mt-10 pb-8 text-center">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={PROFILE_INFO.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-10 items-center gap-2 rounded border border-[#E63946]/45 bg-[#111114] px-4 py-2 font-mono text-xs font-semibold tracking-[0.18em] text-white uppercase transition-colors hover:border-[#E63946] hover:bg-[#1A0B0E]"
+            >
+              <Github className="h-4 w-4 text-[#E63946]" aria-hidden="true" />
+              <span>GitHub</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#A1A1AA]" aria-hidden="true" />
+            </a>
+
+            <a
+              href={`mailto:${PROFILE_INFO.email}`}
+              className="inline-flex min-h-10 items-center gap-2 rounded border border-white/15 bg-[#111114] px-4 py-2 font-mono text-xs font-semibold tracking-[0.18em] text-white uppercase transition-colors hover:border-[#E63946] hover:bg-[#1A0B0E]"
+            >
+              <Mail className="h-4 w-4 text-[#E63946]" aria-hidden="true" />
+              <span>Email</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#A1A1AA]" aria-hidden="true" />
+            </a>
+          </div>
+
+          <p className="mt-6 font-mono text-[11px] tracking-[0.28em] text-[#A1A1AA] uppercase">
+            Ha Van Dat &nbsp;·&nbsp; Software Engineer &nbsp;·&nbsp; <span className="text-[#E63946]">★</span>
+          </p>
         </footer>
-      </div>
+      </main>
 
       <SvgExportModal
         open={svgModalOpen}

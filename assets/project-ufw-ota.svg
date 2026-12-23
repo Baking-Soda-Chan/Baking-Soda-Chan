@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="250" viewBox="0 0 460 250">
+  <defs>
+    <linearGradient id="topBg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16090B" />
+      <stop offset="100%" stop-color="#0D0D0F" />
+    </linearGradient>
+    <pattern id="grid4" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="459" height="249" rx="8" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.38" />
+  <rect x="1" y="1" width="458" height="132" rx="7" fill="url(#topBg4)" />
+  <rect x="1" y="1" width="458" height="132" rx="7" fill="url(#grid4)" />
+  <line x1="1" y1="133" x2="459" y2="133" stroke="#E63946" stroke-opacity="0.28" stroke-width="1" />
+
+  <!-- Dual-Partition OTA Firmware Schematic -->
+  <g font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif">
+    <text x="20" y="24" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#E63946">04 · FIRMWARE ENGINE</text>
+    <text x="440" y="24" text-anchor="end" font-size="9.5" font-weight="600" letter-spacing="1.6" fill="#A1A1AA">UFW / OTA</text>
+
+    <!-- Bootloader -->
+    <rect x="30" y="50" width="96" height="50" rx="4" fill="#0D0D0F" stroke="#FFFFFF" stroke-opacity="0.24" />
+    <text x="78" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">BOOT</text>
+    <text x="78" y="88" text-anchor="middle" font-size="9" fill="#A1A1AA">Verifier</text>
+
+    <!-- Branch Lines -->
+    <path d="M 126,75 L 158,75 L 158,56 L 190,56" fill="none" stroke="#E63946" stroke-width="1.4" />
+    <path d="M 158,75 L 158,94 L 190,94" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.2" />
+
+    <!-- Partition A -->
+    <rect x="192" y="40" width="114" height="30" rx="3" fill="#1C0A0D" stroke="#E63946" stroke-width="1.2" />
+    <text x="249" y="59" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">OTA SLOT A · ACTIVE</text>
+
+    <!-- Partition B -->
+    <rect x="192" y="80" width="114" height="30" rx="3" fill="#0D0D0F" stroke="#FFFFFF" stroke-opacity="0.2" />
+    <text x="249" y="99" text-anchor="middle" font-size="9.5" fill="#A1A1AA">OTA SLOT B · STAGE</text>
+
+    <!-- Arrow to Target -->
+    <line x1="306" y1="55" x2="342" y2="75" stroke="#E63946" stroke-width="1.4" />
+    <rect x="344" y="52" width="88" height="46" rx="4" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.55" />
+    <text x="388" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">FLASH</text>
+    <text x="388" y="88" text-anchor="middle" font-size="9" fill="#E63946">UFW Sync</text>
+
+    <!-- Card Metadata Footer -->
+    <text x="22" y="164" font-size="16" font-weight="700" fill="#FFFFFF">ESP32 UFW OTA Module</text>
+    <text x="22" y="187" font-size="12" fill="#A1A1AA">Lightweight over-the-air firmware update pipeline for ESP32 targets.</text>
+
+    <rect x="22" y="206" width="38" height="22" rx="3" fill="#1A0B0E" stroke="#E63946" stroke-opacity="0.5" />
+    <text x="41" y="221" text-anchor="middle" font-size="10" font-weight="600" fill="#FFFFFF">C</text>
+
+    <rect x="68" y="206" width="56" height="22" rx="3" fill="#141418" stroke="#FFFFFF" stroke-opacity="0.16" />
+    <text x="96" y="221" text-anchor="middle" font-size="10" font-weight="600" fill="#D4D4D8">ESP32</text>
+
+    <rect x="132" y="206" width="46" height="22" rx="3" fill="#141418" stroke="#FFFFFF" stroke-opacity="0.16" />
+    <text x="155" y="221" text-anchor="middle" font-size="10" font-weight="600" fill="#D4D4D8">OTA</text>
+
+    <text x="438" y="221" text-anchor="end" font-size="10.5" font-weight="600" fill="#E63946">VIEW REPO →</text>
+  </g>
+</svg>
