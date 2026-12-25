@@ -1,47 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="460" height="250" viewBox="0 0 460 250">
   <defs>
     <linearGradient id="topBg1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#16090B" />
+      <stop offset="0%" stop-color="#190A0D" />
       <stop offset="100%" stop-color="#0D0D0F" />
     </linearGradient>
     <pattern id="grid1" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1" />
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FFFFFF" stroke-opacity="0.038" stroke-width="1" />
     </pattern>
   </defs>
 
-  <rect x="0.5" y="0.5" width="459" height="249" rx="8" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.38" />
-  <!-- Visual Architecture Header -->
+  <rect x="0.5" y="0.5" width="459" height="249" rx="8" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.42" />
   <rect x="1" y="1" width="458" height="132" rx="7" fill="url(#topBg1)" />
   <rect x="1" y="1" width="458" height="132" rx="7" fill="url(#grid1)" />
   <line x1="1" y1="133" x2="459" y2="133" stroke="#E63946" stroke-opacity="0.28" stroke-width="1" />
 
-  <!-- Architectural Pipeline Schematic: Cloud -> OTA -> ESP32 WebServer -->
   <g font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif">
     <text x="20" y="24" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#E63946">01 · ARCHITECTURE</text>
     <text x="440" y="24" text-anchor="end" font-size="9.5" font-weight="600" letter-spacing="1.6" fill="#A1A1AA">ESP32 / C</text>
 
     <!-- Node 1: GitHub Cloud -->
-    <rect x="28" y="48" width="106" height="52" rx="4" fill="#0D0D0F" stroke="#FFFFFF" stroke-opacity="0.22" />
-    <circle cx="42" cy="64" r="3" fill="#E63946" />
+    <rect x="28" y="48" width="106" height="52" rx="4" fill="#0D0D0F" stroke="#FFFFFF" stroke-opacity="0.24" />
+    <circle cx="42" cy="64" r="3" fill="#E63946">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="1.8s" repeatCount="indefinite" />
+    </circle>
     <text x="52" y="68" font-size="10.5" font-weight="700" fill="#FFFFFF">GITHUB</text>
     <text x="42" y="86" font-size="9" fill="#A1A1AA">Release Binary</text>
 
-    <!-- Arrow 1 -->
-    <line x1="134" y1="74" x2="174" y2="74" stroke="#E63946" stroke-width="1.5" />
+    <!-- Link 1 + Travelling Data Packet -->
+    <line x1="134" y1="74" x2="174" y2="74" stroke="#E63946" stroke-opacity="0.55" stroke-width="1.4" />
     <polygon points="174,74 167,70 167,78" fill="#E63946" />
+    <circle cy="74" r="2.8" fill="#FFFFFF">
+      <animate attributeName="cx" values="136;172" dur="1.4s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;1;1;0" dur="1.4s" repeatCount="indefinite" />
+    </circle>
 
-    <!-- Node 2: Cloud OTA Core -->
-    <rect x="176" y="44" width="110" height="60" rx="4" fill="#1C0A0D" stroke="#E63946" stroke-width="1.2" />
+    <!-- Node 2: Cloud OTA Core (breathing border) -->
+    <rect x="176" y="44" width="110" height="60" rx="4" fill="#1C0A0D" stroke="#E63946" stroke-width="1.3">
+      <animate attributeName="stroke-opacity" values="0.55;1;0.55" dur="2.0s" repeatCount="indefinite" />
+    </rect>
     <text x="231" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">CLOUD OTA</text>
     <text x="231" y="86" text-anchor="middle" font-size="9" fill="#E63946">HTTPS · WebServer</text>
 
-    <!-- Arrow 2 -->
-    <line x1="286" y1="74" x2="326" y2="74" stroke="#E63946" stroke-width="1.5" />
+    <!-- Link 2 + Travelling Data Packet -->
+    <line x1="286" y1="74" x2="326" y2="74" stroke="#E63946" stroke-opacity="0.55" stroke-width="1.4" />
     <polygon points="326,74 319,70 319,78" fill="#E63946" />
+    <circle cy="74" r="2.8" fill="#FFFFFF">
+      <animate attributeName="cx" values="288;324" dur="1.4s" begin="-0.7s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0;1;1;0" dur="1.4s" begin="-0.7s" repeatCount="indefinite" />
+    </circle>
 
     <!-- Node 3: Edge Device -->
-    <rect x="328" y="48" width="104" height="52" rx="4" fill="#0D0D0F" stroke="#FFFFFF" stroke-opacity="0.22" />
-    <circle cx="342" cy="64" r="3" fill="#FFFFFF" />
+    <rect x="328" y="48" width="104" height="52" rx="4" fill="#0D0D0F" stroke="#FFFFFF" stroke-opacity="0.24" />
+    <circle cx="342" cy="64" r="3" fill="#FFFFFF">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="1.4s" begin="-0.5s" repeatCount="indefinite" />
+    </circle>
     <text x="352" y="68" font-size="10.5" font-weight="700" fill="#FFFFFF">ESP32</text>
     <text x="342" y="86" font-size="9" fill="#A1A1AA">Live Firmware</text>
 
@@ -49,7 +61,6 @@
     <text x="22" y="164" font-size="16" font-weight="700" fill="#FFFFFF">ESP IoT Cloud OTA WebServer</text>
     <text x="22" y="187" font-size="12" fill="#A1A1AA">Remote firmware delivery and embedded web control via GitHub.</text>
 
-    <!-- Minimal Tech Tags -->
     <rect x="22" y="206" width="38" height="22" rx="3" fill="#1A0B0E" stroke="#E63946" stroke-opacity="0.5" />
     <text x="41" y="221" text-anchor="middle" font-size="10" font-weight="600" fill="#FFFFFF">C</text>
 

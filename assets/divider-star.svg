@@ -11,8 +11,28 @@
   </defs>
   <line x1="40" y1="14" x2="452" y2="14" stroke="url(#leftLine)" stroke-width="1" />
   <line x1="508" y1="14" x2="920" y2="14" stroke="url(#rightLine)" stroke-width="1" />
-  <circle cx="464" cy="14" r="1.5" fill="#A1A1AA" opacity="0.7" />
-  <path d="M 480,5 L 482.2,11.8 L 489,14 L 482.2,16.2 L 480,23 L 477.8,16.2 L 471,14 L 477.8,11.8 Z" fill="#E63946" />
-  <path d="M 480,9 L 481,13 L 485,14 L 481,15 L 480,19 L 479,15 L 475,14 L 479,13 Z" fill="#FFFFFF" />
-  <circle cx="496" cy="14" r="1.5" fill="#A1A1AA" opacity="0.7" />
+
+  <!-- Subtle travelling crimson-white light pulses converging on the center star -->
+  <circle cy="14" r="2" fill="#FFFFFF">
+    <animate attributeName="cx" values="60;452" dur="3.2s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0;0.9;0" dur="3.2s" repeatCount="indefinite" />
+  </circle>
+  <circle cy="14" r="2" fill="#FFFFFF">
+    <animate attributeName="cx" values="900;508" dur="3.2s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0;0.9;0" dur="3.2s" repeatCount="indefinite" />
+  </circle>
+
+  <circle cx="464" cy="14" r="1.5" fill="#A1A1AA">
+    <animate attributeName="opacity" values="0.3;0.95;0.3" dur="2.4s" repeatCount="indefinite" />
+  </circle>
+  <g transform="translate(480 14)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite" />
+      <path d="M 0,-9 L 2.2,-2.2 L 9,0 L 2.2,2.2 L 0,9 L -2.2,2.2 L -9,0 L -2.2,-2.2 Z" fill="#E63946" />
+      <path d="M 0,-5 L 1,-1 L 5,0 L 1,1 L 0,5 L -1,1 L -5,0 L -1,-1 Z" fill="#FFFFFF" />
+    </g>
+  </g>
+  <circle cx="496" cy="14" r="1.5" fill="#A1A1AA">
+    <animate attributeName="opacity" values="0.3;0.95;0.3" dur="2.4s" begin="-1.2s" repeatCount="indefinite" />
+  </circle>
 </svg>

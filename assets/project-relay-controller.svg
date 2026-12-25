@@ -1,60 +1,78 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="460" height="250" viewBox="0 0 460 250">
   <defs>
     <linearGradient id="topBg2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#16090B" />
+      <stop offset="0%" stop-color="#190A0D" />
       <stop offset="100%" stop-color="#0D0D0F" />
     </linearGradient>
     <pattern id="grid2" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1" />
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FFFFFF" stroke-opacity="0.038" stroke-width="1" />
     </pattern>
   </defs>
 
-  <rect x="0.5" y="0.5" width="459" height="249" rx="8" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.38" />
+  <rect x="0.5" y="0.5" width="459" height="249" rx="8" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.42" />
   <rect x="1" y="1" width="458" height="132" rx="7" fill="url(#topBg2)" />
   <rect x="1" y="1" width="458" height="132" rx="7" fill="url(#grid2)" />
   <line x1="1" y1="133" x2="459" y2="133" stroke="#E63946" stroke-opacity="0.28" stroke-width="1" />
 
-  <!-- Hardware Visual: 8-Channel Relay Matrix Schematic -->
   <g font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif">
     <text x="20" y="24" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#E63946">02 · HARDWARE CONTROL</text>
     <text x="440" y="24" text-anchor="end" font-size="9.5" font-weight="600" letter-spacing="1.6" fill="#A1A1AA">8-CH GPIO</text>
 
-    <!-- MCU Bus Bar -->
-    <rect x="30" y="42" width="400" height="18" rx="3" fill="#1C0A0D" stroke="#E63946" stroke-opacity="0.7" />
+    <!-- MCU Bus Bar + Scanning Bus Signal -->
+    <rect x="30" y="42" width="400" height="18" rx="3" fill="#1C0A0D" stroke="#E63946" stroke-opacity="0.72" />
+    <circle cy="51" r="2.2" fill="#FFFFFF">
+      <animate attributeName="cx" values="38;422;38" dur="3.6s" repeatCount="indefinite" />
+    </circle>
     <text x="230" y="54.5" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="2" fill="#FFFFFF">ESP32 8-CHANNEL RELAY BUS</text>
 
-    <!-- 8 Relay Channels -->
+    <!-- 8 Relay Channels with Live Sequential Switching LEDs -->
     <g>
-      <rect x="30" y="72" width="42" height="44" rx="3" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.85" />
-      <circle cx="51" cy="86" r="4" fill="#E63946" />
+      <rect x="30" y="72" width="42" height="44" rx="3" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.8">
+        <animate attributeName="stroke-opacity" values="0.2;1;0.2" dur="2.4s" begin="0s" repeatCount="indefinite" />
+      </rect>
+      <circle cx="51" cy="86" r="4.2" fill="#E63946"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.4s" begin="0s" repeatCount="indefinite" /></circle>
       <text x="51" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">CH01</text>
 
-      <rect x="81" y="72" width="42" height="44" rx="3" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.85" />
-      <circle cx="102" cy="86" r="4" fill="#E63946" />
+      <rect x="81" y="72" width="42" height="44" rx="3" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.8">
+        <animate attributeName="stroke-opacity" values="0.2;1;0.2" dur="2.4s" begin="-0.3s" repeatCount="indefinite" />
+      </rect>
+      <circle cx="102" cy="86" r="4.2" fill="#E63946"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.4s" begin="-0.3s" repeatCount="indefinite" /></circle>
       <text x="102" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">CH02</text>
 
-      <rect x="132" y="72" width="42" height="44" rx="3" fill="#0D0D0F" stroke="#FFFFFF" stroke-opacity="0.2" />
-      <circle cx="153" cy="86" r="4" fill="#27272A" stroke="#A1A1AA" stroke-width="1" />
-      <text x="153" y="106" text-anchor="middle" font-size="8.5" fill="#A1A1AA">CH03</text>
+      <rect x="132" y="72" width="42" height="44" rx="3" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.8">
+        <animate attributeName="stroke-opacity" values="0.2;1;0.2" dur="2.4s" begin="-0.6s" repeatCount="indefinite" />
+      </rect>
+      <circle cx="153" cy="86" r="4.2" fill="#E63946"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.4s" begin="-0.6s" repeatCount="indefinite" /></circle>
+      <text x="153" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">CH03</text>
 
-      <rect x="183" y="72" width="42" height="44" rx="3" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.85" />
-      <circle cx="204" cy="86" r="4" fill="#E63946" />
+      <rect x="183" y="72" width="42" height="44" rx="3" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.8">
+        <animate attributeName="stroke-opacity" values="0.2;1;0.2" dur="2.4s" begin="-0.9s" repeatCount="indefinite" />
+      </rect>
+      <circle cx="204" cy="86" r="4.2" fill="#E63946"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.4s" begin="-0.9s" repeatCount="indefinite" /></circle>
       <text x="204" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">CH04</text>
 
-      <rect x="234" y="72" width="42" height="44" rx="3" fill="#0D0D0F" stroke="#FFFFFF" stroke-opacity="0.2" />
-      <circle cx="255" cy="86" r="4" fill="#27272A" stroke="#A1A1AA" stroke-width="1" />
-      <text x="255" y="106" text-anchor="middle" font-size="8.5" fill="#A1A1AA">CH05</text>
+      <rect x="234" y="72" width="42" height="44" rx="3" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.8">
+        <animate attributeName="stroke-opacity" values="0.2;1;0.2" dur="2.4s" begin="-1.2s" repeatCount="indefinite" />
+      </rect>
+      <circle cx="255" cy="86" r="4.2" fill="#E63946"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.4s" begin="-1.2s" repeatCount="indefinite" /></circle>
+      <text x="255" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">CH05</text>
 
-      <rect x="285" y="72" width="42" height="44" rx="3" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.85" />
-      <circle cx="306" cy="86" r="4" fill="#E63946" />
+      <rect x="285" y="72" width="42" height="44" rx="3" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.8">
+        <animate attributeName="stroke-opacity" values="0.2;1;0.2" dur="2.4s" begin="-1.5s" repeatCount="indefinite" />
+      </rect>
+      <circle cx="306" cy="86" r="4.2" fill="#E63946"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.4s" begin="-1.5s" repeatCount="indefinite" /></circle>
       <text x="306" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">CH06</text>
 
-      <rect x="336" y="72" width="42" height="44" rx="3" fill="#0D0D0F" stroke="#FFFFFF" stroke-opacity="0.2" />
-      <circle cx="357" cy="86" r="4" fill="#27272A" stroke="#A1A1AA" stroke-width="1" />
-      <text x="357" y="106" text-anchor="middle" font-size="8.5" fill="#A1A1AA">CH07</text>
+      <rect x="336" y="72" width="42" height="44" rx="3" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.8">
+        <animate attributeName="stroke-opacity" values="0.2;1;0.2" dur="2.4s" begin="-1.8s" repeatCount="indefinite" />
+      </rect>
+      <circle cx="357" cy="86" r="4.2" fill="#E63946"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.4s" begin="-1.8s" repeatCount="indefinite" /></circle>
+      <text x="357" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">CH07</text>
 
-      <rect x="387" y="72" width="42" height="44" rx="3" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.85" />
-      <circle cx="408" cy="86" r="4" fill="#E63946" />
+      <rect x="387" y="72" width="42" height="44" rx="3" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.8">
+        <animate attributeName="stroke-opacity" values="0.2;1;0.2" dur="2.4s" begin="-2.1s" repeatCount="indefinite" />
+      </rect>
+      <circle cx="408" cy="86" r="4.2" fill="#E63946"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.4s" begin="-2.1s" repeatCount="indefinite" /></circle>
       <text x="408" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">CH08</text>
     </g>
 

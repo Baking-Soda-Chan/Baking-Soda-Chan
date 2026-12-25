@@ -66,16 +66,11 @@ function drawJellyfish(
   ctx.translate(agent.x, agent.y);
   ctx.rotate(agent.angle + Math.PI / 2);
 
-  // 1. Vivid 3-layer pure-vector bioluminescent aura
+  // 1. Crisp 2-layer pure-vector crimson aura
   const boost = agent.excited * 0.16;
-  ctx.fillStyle = `rgba(${species.glowRgb}, ${0.07 + boost * 0.55})`;
+  ctx.fillStyle = `rgba(${species.glowRgb}, ${0.09 + boost * 0.6})`;
   ctx.beginPath();
-  ctx.arc(0, 0, r * (2.45 + agent.excited * 0.6), 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = `rgba(${species.glowRgb}, ${0.12 + boost * 0.75})`;
-  ctx.beginPath();
-  ctx.arc(0, -r * 0.05, r * (1.72 + agent.excited * 0.4), 0, Math.PI * 2);
+  ctx.arc(0, -r * 0.05, r * (1.85 + agent.excited * 0.4), 0, Math.PI * 2);
   ctx.fill();
 
   ctx.fillStyle = `rgba(${species.glowRgb}, ${0.18 + boost})`;
@@ -213,7 +208,7 @@ export const JellyfishOceanCanvas = forwardRef<JellyfishOceanHandle, JellyfishOc
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         if (!stateRef.current) {
-          const initialCount = w < 640 ? 24 : 38;
+          const initialCount = w < 640 ? 14 : 22;
           stateRef.current = createOceanState(w, h, initialCount);
           notifyStats();
         } else {
@@ -288,57 +283,20 @@ export const JellyfishOceanCanvas = forwardRef<JellyfishOceanHandle, JellyfishOc
         if (state) {
           stepOceanState(state, dt, pointerRef.current);
 
-          // 1. Vivid multi-stop twilight aurora ocean gradient
-          const bg = ctx.createLinearGradient(0, 0, state.width * 0.4, state.height);
-          bg.addColorStop(0, palette.bgTop);
-          bg.addColorStop(0.5, palette.bgMid);
-          bg.addColorStop(1, palette.bgBottom);
-          ctx.fillStyle = bg;
+          // 1. Deep obsidian stage background
+          ctx.fillStyle = palette.bgTop;
           ctx.fillRect(0, 0, state.width, state.height);
 
-          // 2. Soft drifting bioluminescent aurora washes (lightweight pure-vector circles)
-          const drift1 = Math.sin(elapsed * 0.35) * 45;
-          const drift2 = Math.cos(elapsed * 0.28) * 45;
-          const maxDim = Math.max(state.width, state.height);
-
-          ctx.fillStyle = `rgba(${palette.auroraPrimaryRgb}, 0.065)`;
+          // 2. Subtle diagonal stage spotlight beam (lightweight polygon)
+          const drift = Math.sin(elapsed * 0.35) * 32;
+          ctx.fillStyle = `rgba(${palette.auroraPrimaryRgb}, 0.045)`;
           ctx.beginPath();
-          ctx.arc(state.width * 0.2 + drift1, state.height * 0.2, maxDim * 0.38, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = `rgba(${palette.auroraPrimaryRgb}, 0.08)`;
-          ctx.beginPath();
-          ctx.arc(state.width * 0.2 + drift1, state.height * 0.2, maxDim * 0.22, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = `rgba(${palette.auroraSecondaryRgb}, 0.07)`;
-          ctx.beginPath();
-          ctx.arc(state.width * 0.8 + drift2, state.height * 0.72, maxDim * 0.4, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = `rgba(${palette.auroraSecondaryRgb}, 0.09)`;
-          ctx.beginPath();
-          ctx.arc(state.width * 0.8 + drift2, state.height * 0.72, maxDim * 0.24, 0, Math.PI * 2);
-          ctx.fill();
-
-          // 3. Underwater caustics light rays
-          ctx.save();
-          ctx.fillStyle = `rgba(${palette.auroraPrimaryRgb}, 0.04)`;
-          ctx.beginPath();
-          ctx.moveTo(state.width * 0.08 + drift1 * 0.4, 0);
-          ctx.lineTo(state.width * 0.24 + drift1 * 0.4, 0);
-          ctx.lineTo(state.width * 0.14 + drift1 * 0.4, state.height);
-          ctx.lineTo(-state.width * 0.02 + drift1 * 0.4, state.height);
+          ctx.moveTo(state.width * 0.64 + drift, 0);
+          ctx.lineTo(state.width * 0.88 + drift, 0);
+          ctx.lineTo(state.width * 0.62 + drift, state.height);
+          ctx.lineTo(state.width * 0.36 + drift, state.height);
           ctx.closePath();
           ctx.fill();
-
-          ctx.fillStyle = `rgba(${palette.auroraSecondaryRgb}, 0.045)`;
-          ctx.beginPath();
-          ctx.moveTo(state.width * 0.68 + drift2 * 0.4, 0);
-          ctx.lineTo(state.width * 0.86 + drift2 * 0.4, 0);
-          ctx.lineTo(state.width * 0.96 + drift2 * 0.4, state.height);
-          ctx.lineTo(state.width * 0.74 + drift2 * 0.4, state.height);
-          ctx.closePath();
-          ctx.fill();
-          ctx.restore();
 
           // 4. Twinkling bioluminescent motes & starlight bubbles
           for (let i = 0; i < state.motes.length; i += 1) {
@@ -396,7 +354,7 @@ export const JellyfishOceanCanvas = forwardRef<JellyfishOceanHandle, JellyfishOc
         const drawMs = performance.now() - drawStart;
         timeoutId = window.setTimeout(() => {
           if (!disposed) frameId = window.requestAnimationFrame(renderFrame);
-        }, Math.max(16, Math.min(40, Math.round(drawMs))));
+        }, Math.max(24, Math.min(80, Math.round(drawMs * 2))));
       };
 
       frameId = window.requestAnimationFrame(renderFrame);

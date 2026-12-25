@@ -3,9 +3,9 @@
      Ha Van Dat (@Baking-Soda-Chan) · Software Engineer
      ═══════════════════════════════════════════════════════════════════════ -->
 
-<!-- 1. FULL-WIDTH CINEMATIC HERO (3:1 KEY VISUAL) -->
+<!-- 1. FULL-WIDTH CINEMATIC HERO (3:1 ANIMATED KEY VISUAL) -->
 <p align="center">
-  <img src="./assets/hero-kana.png" alt="Ha Van Dat — Software Engineer · Arima Kana The Rising Star" width="100%" />
+  <img src="./assets/hero-kana.gif" alt="Ha Van Dat — Software Engineer · Arima Kana The Rising Star" width="100%" />
 </p>
 
 <br />
@@ -115,6 +115,10 @@
   <img height="148" src="https://streak-stats.demolab.com/?user=Baking-Soda-Chan&background=0D0D0F&border=C1121F&stroke=27272A&ring=E63946&fire=E63946&currStreakLabel=E63946&sideLabels=FFFFFF&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=A1A1AA" alt="GitHub Contribution Streak" />
 </p>
 
+<p align="center">
+  <img src="./assets/jellyfish-contrib.svg" alt="Kana Red Contribution Sea — Animated Jellyfish" width="100%" />
+</p>
+
 <br />
 
 <p align="center">
@@ -123,9 +127,9 @@
 
 <br />
 
-<!-- 6. KANA SIGNATURE ARTWORK -->
+<!-- 6. KANA SIGNATURE ARTWORK (ANIMATED SPOTLIGHT) -->
 <p align="center">
-  <img src="./assets/kana-signature.png" alt="Arima Kana — Quiet craft in the dark. Unmistakable under the spotlight." width="100%" />
+  <img src="./assets/kana-signature.gif" alt="Arima Kana — Quiet craft in the dark. Unmistakable under the spotlight." width="100%" />
 </p>
 
 <br />

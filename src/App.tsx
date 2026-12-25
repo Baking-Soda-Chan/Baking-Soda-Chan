@@ -1,5 +1,9 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Github, Mail } from 'lucide-react';
+import {
+  JellyfishOceanCanvas,
+  type JellyfishOceanHandle,
+} from './components/JellyfishOceanCanvas';
 import { SvgExportModal } from './components/SvgExportModal';
 import { TopBar } from './components/TopBar';
 import { FEATURED_PROJECTS, FOCUS_DOMAINS, PROFILE_INFO } from './data/profile';
@@ -12,6 +16,9 @@ import {
 } from './lib/jellyfish';
 
 export function App() {
+  const oceanRef = useRef<JellyfishOceanHandle | null>(null);
+  const [jellyfishCount, setJellyfishCount] = useState(22);
+  const [touchCount, setTouchCount] = useState(0);
   const [copiedReadme, setCopiedReadme] = useState(false);
   const [svgModalOpen, setSvgModalOpen] = useState(false);
   const [username, setUsername] = useState(PROFILE_INFO.githubHandle);
@@ -22,6 +29,11 @@ export function App() {
     generateDeterministicWeeks(PROFILE_INFO.githubHandle, 'balanced', 0)
   );
   const [loadingSvg, setLoadingSvg] = useState(false);
+
+  const handleOceanStats = useCallback((jCount: number, tCount: number) => {
+    setJellyfishCount(jCount);
+    setTouchCount(tCount);
+  }, []);
 
   const loadContributions = useCallback(async (targetUser: string, targetSalt: number) => {
     setLoadingSvg(true);
@@ -109,19 +121,27 @@ export function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen bg-[#0D0D0F] text-white selection:bg-[#E63946] selection:text-white">
+    <div id="top" className="relative min-h-screen bg-[#0D0D0F] text-white selection:bg-[#E63946] selection:text-white">
+      {/* Interactive Crimson & Starlight Jellyfish Backdrop */}
+      <JellyfishOceanCanvas
+        ref={oceanRef}
+        paletteId="kana-red"
+        onStatsChange={handleOceanStats}
+      />
+
       <TopBar
         copiedReadme={copiedReadme}
         onCopyReadme={handleCopyReadme}
         onOpenSvgModal={() => setSvgModalOpen(true)}
+        onSummonBurst={() => oceanRef.current?.summonBurst(6)}
       />
 
-      <main className="mx-auto max-w-5xl px-6 py-10 sm:py-14">
-        {/* CHAPTER 1: FULL-WIDTH 3:1 CINEMATIC HERO */}
-        <section aria-label="Hero key visual">
-          <div className="overflow-hidden rounded-lg border border-[#E63946]/45 bg-[#0D0D0F]">
+      <main className="pointer-events-none relative z-10 mx-auto max-w-5xl px-5 py-10 sm:px-6 sm:py-14">
+        {/* CHAPTER 1: FULL-WIDTH 3:1 ANIMATED CINEMATIC HERO */}
+        <section aria-label="Hero key visual" className="pointer-events-auto" data-ui-card="true">
+          <div className="overflow-hidden rounded-lg border border-[#E63946]/50 bg-[#0D0D0F]">
             <img
-              src="/assets/hero-kana.png"
+              src="/assets/hero-kana.gif"
               alt="Ha Van Dat — Software Engineer · Arima Kana The Rising Star"
               className="block h-auto w-full"
             />
@@ -129,8 +149,8 @@ export function App() {
         </section>
 
         {/* CHAPTER 2: MINIMAL PROFILE INTRODUCTION */}
-        <section aria-label="Profile overview" className="mt-8">
-          <div className="grid grid-cols-1 divide-y divide-white/10 rounded-lg border border-[#E63946]/30 border-t-2 border-t-[#C1121F] bg-[#0D0D0F] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        <section aria-label="Profile overview" className="pointer-events-auto mt-8" data-ui-card="true">
+          <div className="grid grid-cols-1 divide-y divide-white/10 rounded-lg border border-[#E63946]/35 border-t-2 border-t-[#C1121F] bg-[#0D0D0F]/88 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
             {FOCUS_DOMAINS.map((item) => (
               <div key={item.code} className="px-6 py-5">
                 <p className="font-mono text-[10px] font-bold tracking-[0.22em] text-[#E63946]">
@@ -152,7 +172,10 @@ export function App() {
           <img src="/assets/sec-stack.svg" alt="01 Tech Stack" className="block h-auto w-full" />
 
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="flex flex-col items-center justify-center rounded-lg border border-white/10 bg-[#111114] px-5 py-6 text-center">
+            <div
+              data-ui-card="true"
+              className="pointer-events-auto flex flex-col items-center justify-center rounded-lg border border-white/12 bg-[#0D0D0F]/88 px-5 py-6 text-center"
+            >
               <p className="font-mono text-[10px] font-bold tracking-[0.24em] text-[#A1A1AA] uppercase">
                 Languages
               </p>
@@ -163,7 +186,10 @@ export function App() {
               />
             </div>
 
-            <div className="flex flex-col items-center justify-center rounded-lg border border-[#E63946]/35 bg-[#111114] px-5 py-6 text-center">
+            <div
+              data-ui-card="true"
+              className="pointer-events-auto flex flex-col items-center justify-center rounded-lg border border-[#E63946]/40 bg-[#0D0D0F]/88 px-5 py-6 text-center"
+            >
               <p className="font-mono text-[10px] font-bold tracking-[0.24em] text-[#E63946] uppercase">
                 Embedded &amp; Hardware
               </p>
@@ -186,7 +212,10 @@ export function App() {
               </div>
             </div>
 
-            <div className="flex flex-col items-center justify-center rounded-lg border border-white/10 bg-[#111114] px-5 py-6 text-center">
+            <div
+              data-ui-card="true"
+              className="pointer-events-auto flex flex-col items-center justify-center rounded-lg border border-white/12 bg-[#0D0D0F]/88 px-5 py-6 text-center"
+            >
               <p className="font-mono text-[10px] font-bold tracking-[0.24em] text-[#A1A1AA] uppercase">
                 Tools &amp; Platforms
               </p>
@@ -203,7 +232,7 @@ export function App() {
           <img src="/assets/divider-star.svg" alt="" className="block h-auto w-full" />
         </div>
 
-        {/* CHAPTER 4: FEATURED PROJECTS — IMAGE FIRST */}
+        {/* CHAPTER 4: FEATURED PROJECTS — IMAGE FIRST (ANIMATED SCHEMATICS) */}
         <section id="work" aria-label="Selected work">
           <img src="/assets/sec-work.svg" alt="02 Selected Work" className="block h-auto w-full" />
 
@@ -214,7 +243,8 @@ export function App() {
                 href={project.repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="group block overflow-hidden rounded-lg border border-transparent transition-all hover:border-[#E63946]"
+                data-ui-card="true"
+                className="pointer-events-auto group block overflow-hidden rounded-lg border border-transparent bg-[#0D0D0F]/92 transition-all hover:border-[#E63946]"
               >
                 <img
                   src={project.cardAsset}
@@ -230,12 +260,12 @@ export function App() {
           <img src="/assets/divider-star.svg" alt="" className="block h-auto w-full" />
         </div>
 
-        {/* CHAPTER 5: COMPACT GITHUB STATISTICS DASHBOARD */}
+        {/* CHAPTER 5: COMPACT GITHUB STATISTICS DASHBOARD + LIVE CONTRIBUTION SEA */}
         <section id="analytics" aria-label="GitHub analytics">
           <img src="/assets/sec-analytics.svg" alt="03 Analytics" className="block h-auto w-full" />
 
           <div className="mt-6 flex flex-col items-center gap-4">
-            <div className="flex flex-wrap items-center justify-center gap-4">
+            <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-4" data-ui-card="true">
               <img
                 src="https://github-readme-stats.vercel.app/api?username=Baking-Soda-Chan&show_icons=true&disable_animations=true&bg_color=0D0D0F&title_color=E63946&icon_color=E63946&text_color=FFFFFF&border_color=C1121F&hide_border=false"
                 alt="Ha Van Dat GitHub Stats"
@@ -248,11 +278,21 @@ export function App() {
               />
             </div>
 
-            <img
-              src="https://streak-stats.demolab.com/?user=Baking-Soda-Chan&background=0D0D0F&border=C1121F&stroke=27272A&ring=E63946&fire=E63946&currStreakLabel=E63946&sideLabels=FFFFFF&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=A1A1AA"
-              alt="GitHub Contribution Streak"
-              className="h-auto max-h-[152px] max-w-full rounded"
-            />
+            <div className="pointer-events-auto" data-ui-card="true">
+              <img
+                src="https://streak-stats.demolab.com/?user=Baking-Soda-Chan&background=0D0D0F&border=C1121F&stroke=27272A&ring=E63946&fire=E63946&currStreakLabel=E63946&sideLabels=FFFFFF&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=A1A1AA"
+                alt="GitHub Contribution Streak"
+                className="h-auto max-h-[152px] max-w-full rounded"
+              />
+            </div>
+
+            <div className="pointer-events-auto w-full overflow-hidden rounded-lg bg-[#0D0D0F]/92" data-ui-card="true">
+              <img
+                src="/assets/jellyfish-contrib.svg"
+                alt="Kana Red Contribution Sea — Animated Jellyfish"
+                className="block h-auto w-full"
+              />
+            </div>
           </div>
         </section>
 
@@ -260,11 +300,11 @@ export function App() {
           <img src="/assets/divider-star.svg" alt="" className="block h-auto w-full" />
         </div>
 
-        {/* CHAPTER 6: KANA SIGNATURE ARTWORK */}
-        <section aria-label="Arima Kana signature">
-          <div className="overflow-hidden rounded-lg border border-[#E63946]/40 bg-[#0D0D0F]">
+        {/* CHAPTER 6: KANA SIGNATURE ARTWORK (ANIMATED SPOTLIGHT) */}
+        <section aria-label="Arima Kana signature" className="pointer-events-auto" data-ui-card="true">
+          <div className="overflow-hidden rounded-lg border border-[#E63946]/45 bg-[#0D0D0F]">
             <img
-              src="/assets/kana-signature.png"
+              src="/assets/kana-signature.gif"
               alt="Arima Kana — Quiet craft in the dark. Unmistakable under the spotlight."
               className="block h-auto w-full"
             />
@@ -278,7 +318,8 @@ export function App() {
               href={PROFILE_INFO.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-10 items-center gap-2 rounded border border-[#E63946]/45 bg-[#111114] px-4 py-2 font-mono text-xs font-semibold tracking-[0.18em] text-white uppercase transition-colors hover:border-[#E63946] hover:bg-[#1A0B0E]"
+              data-ui-card="true"
+              className="pointer-events-auto inline-flex min-h-10 items-center gap-2 rounded border border-[#E63946]/50 bg-[#0D0D0F]/90 px-4 py-2 font-mono text-xs font-semibold tracking-[0.18em] text-white uppercase transition-colors hover:border-[#E63946] hover:bg-[#1A0B0E]"
             >
               <Github className="h-4 w-4 text-[#E63946]" aria-hidden="true" />
               <span>GitHub</span>
@@ -287,7 +328,8 @@ export function App() {
 
             <a
               href={`mailto:${PROFILE_INFO.email}`}
-              className="inline-flex min-h-10 items-center gap-2 rounded border border-white/15 bg-[#111114] px-4 py-2 font-mono text-xs font-semibold tracking-[0.18em] text-white uppercase transition-colors hover:border-[#E63946] hover:bg-[#1A0B0E]"
+              data-ui-card="true"
+              className="pointer-events-auto inline-flex min-h-10 items-center gap-2 rounded border border-white/15 bg-[#0D0D0F]/90 px-4 py-2 font-mono text-xs font-semibold tracking-[0.18em] text-white uppercase transition-colors hover:border-[#E63946] hover:bg-[#1A0B0E]"
             >
               <Mail className="h-4 w-4 text-[#E63946]" aria-hidden="true" />
               <span>Email</span>
@@ -297,6 +339,13 @@ export function App() {
 
           <p className="mt-6 font-mono text-[11px] tracking-[0.28em] text-[#A1A1AA] uppercase">
             Ha Van Dat &nbsp;·&nbsp; Software Engineer &nbsp;·&nbsp; <span className="text-[#E63946]">★</span>
+          </p>
+
+          <p
+            data-testid="ocean-status"
+            className="mt-2 font-mono text-[10px] tracking-[0.2em] text-[#A1A1AA]/70 uppercase"
+          >
+            {jellyfishCount} Jellyfish &nbsp;·&nbsp; {touchCount} Touched &nbsp;·&nbsp; Tap Backdrop
           </p>
         </footer>
       </main>
