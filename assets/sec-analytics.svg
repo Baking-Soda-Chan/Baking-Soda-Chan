@@ -1,9 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="36" viewBox="0 0 960 36">
-  <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
-    <rect x="0" y="10" width="3" height="16" fill="#E63946" />
-    <text x="14" y="22" font-size="11" font-weight="700" letter-spacing="2.8" fill="#E63946">03</text>
-    <text x="40" y="22" font-size="11" font-weight="700" letter-spacing="3.2" fill="#FFFFFF">ANALYTICS</text>
-    <line x1="168" y1="18" x2="934" y2="18" stroke="#E63946" stroke-opacity="0.30" stroke-width="1" />
-    <path d="M 948,12 L 949.6,16.4 L 954,18 L 949.6,19.6 L 948,24 L 946.4,19.6 L 942,18 L 946.4,16.4 Z" fill="#E63946" />
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="42" viewBox="0 0 960 42">
+  <defs>
+    <linearGradient id="barPulse3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E63946" stop-opacity="0" />
+      <stop offset="50%" stop-color="#E63946" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="secClip3">
+      <rect x="0.5" y="0.5" width="959" height="41" rx="6" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#secClip3)">
+    <rect x="0.5" y="0.5" width="959" height="41" rx="6" fill="#0D0D0F" />
+    <rect x="0" y="0" width="4" height="42" fill="#E63946" />
+    <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+      <text x="20" y="25" font-size="11.5" font-weight="800" letter-spacing="2.8" fill="#E63946">03</text>
+      <text x="48" y="25" font-size="11.5" font-weight="700" letter-spacing="3.6" fill="#FFFFFF">ANALYTICS &amp; ACTIVITY</text>
+      <line x1="262" y1="21" x2="914" y2="21" stroke="#E63946" stroke-opacity="0.32" stroke-width="1" />
+      <rect x="262" y="20" width="96" height="2" fill="url(#barPulse3)">
+        <animate attributeName="x" from="262" to="840" dur="3.6s" begin="-2.2s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;0.9;0.9;0" dur="3.6s" begin="-2.2s" repeatCount="indefinite" />
+      </rect>
+      <g transform="translate(934 21)">
+        <path d="M 0,-7 L 1.8,-1.8 L 7,0 L 1.8,1.8 L 0,7 L -1.8,1.8 L -7,0 L -1.8,-1.8 Z" fill="#E63946">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="12s" repeatCount="indefinite" />
+        </path>
+        <circle cx="0" cy="0" r="1.5" fill="#FFFFFF" />
+      </g>
+    </g>
   </g>
+  <rect x="0.5" y="0.5" width="959" height="41" rx="6" fill="none" stroke="#E63946" stroke-opacity="0.38" />
 </svg>

@@ -167,64 +167,19 @@ export function App() {
           <img src="/assets/divider-star.svg" alt="" className="block h-auto w-full" />
         </div>
 
-        {/* CHAPTER 3: VISUAL TECH STACK GRID */}
+        {/* CHAPTER 3: VISUAL TECH STACK BOARD */}
         <section id="stack" aria-label="Tech stack">
           <img src="/assets/sec-stack.svg" alt="01 Tech Stack" className="block h-auto w-full" />
 
-          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div
-              data-ui-card="true"
-              className="pointer-events-auto flex flex-col items-center justify-center rounded-lg border border-white/12 bg-[#0D0D0F]/88 px-5 py-6 text-center"
-            >
-              <p className="font-mono text-[10px] font-bold tracking-[0.24em] text-[#A1A1AA] uppercase">
-                Languages
-              </p>
-              <img
-                src="https://skillicons.dev/icons?i=c,cpp,py,ts,bash&theme=dark"
-                alt="C, C++, Python, TypeScript, Bash"
-                className="mt-4 h-10 w-auto"
-              />
-            </div>
-
-            <div
-              data-ui-card="true"
-              className="pointer-events-auto flex flex-col items-center justify-center rounded-lg border border-[#E63946]/40 bg-[#0D0D0F]/88 px-5 py-6 text-center"
-            >
-              <p className="font-mono text-[10px] font-bold tracking-[0.24em] text-[#E63946] uppercase">
-                Embedded &amp; Hardware
-              </p>
-              <img
-                src="https://skillicons.dev/icons?i=arduino,linux,raspberrypi,cmake&theme=dark"
-                alt="Arduino, Linux, Raspberry Pi, CMake"
-                className="mt-4 h-10 w-auto"
-              />
-              <div className="mt-4 flex items-center gap-2">
-                <img
-                  src="https://img.shields.io/badge/ESP32-0D0D0F?style=for-the-badge&logo=espressif&logoColor=E63946"
-                  alt="ESP32"
-                  className="h-6"
-                />
-                <img
-                  src="https://img.shields.io/badge/STM32-0D0D0F?style=for-the-badge&logo=stmicroelectronics&logoColor=E63946"
-                  alt="STM32"
-                  className="h-6"
-                />
-              </div>
-            </div>
-
-            <div
-              data-ui-card="true"
-              className="pointer-events-auto flex flex-col items-center justify-center rounded-lg border border-white/12 bg-[#0D0D0F]/88 px-5 py-6 text-center"
-            >
-              <p className="font-mono text-[10px] font-bold tracking-[0.24em] text-[#A1A1AA] uppercase">
-                Tools &amp; Platforms
-              </p>
-              <img
-                src="https://skillicons.dev/icons?i=git,github,githubactions,vscode&theme=dark"
-                alt="Git, GitHub, GitHub Actions, VS Code"
-                className="mt-4 h-10 w-auto"
-              />
-            </div>
+          <div
+            data-ui-card="true"
+            className="pointer-events-auto mt-5 overflow-hidden rounded-lg bg-[#0D0D0F]"
+          >
+            <img
+              src="/assets/tech-stack-board.svg"
+              alt="Languages, Embedded & Hardware, Tools & Platforms"
+              className="block h-auto w-full"
+            />
           </div>
         </section>
 
@@ -244,7 +199,7 @@ export function App() {
                 target="_blank"
                 rel="noreferrer"
                 data-ui-card="true"
-                className="pointer-events-auto group block overflow-hidden rounded-lg border border-transparent bg-[#0D0D0F]/92 transition-all hover:border-[#E63946]"
+                className="pointer-events-auto group block overflow-hidden rounded-lg border border-transparent bg-[#0D0D0F] transition-all hover:border-[#E63946]"
               >
                 <img
                   src={project.cardAsset}
@@ -262,9 +217,17 @@ export function App() {
 
         {/* CHAPTER 5: COMPACT GITHUB STATISTICS DASHBOARD + LIVE CONTRIBUTION SEA */}
         <section id="analytics" aria-label="GitHub analytics">
-          <img src="/assets/sec-analytics.svg" alt="03 Analytics" className="block h-auto w-full" />
+          <img src="/assets/sec-analytics.svg" alt="03 Analytics & Activity" className="block h-auto w-full" />
 
-          <div className="mt-6 flex flex-col items-center gap-4">
+          <div className="mt-5 flex flex-col items-center gap-4">
+            <div className="pointer-events-auto w-full overflow-hidden rounded-lg bg-[#0D0D0F]" data-ui-card="true">
+              <img
+                src="/assets/jellyfish-contrib.svg"
+                alt="Kana Red Contribution Sea — Animated Crimson Jellyfish"
+                className="block h-auto w-full"
+              />
+            </div>
+
             <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-4" data-ui-card="true">
               <img
                 src="https://github-readme-stats.vercel.app/api?username=Baking-Soda-Chan&show_icons=true&disable_animations=true&bg_color=0D0D0F&title_color=E63946&icon_color=E63946&text_color=FFFFFF&border_color=C1121F&hide_border=false"
@@ -283,14 +246,6 @@ export function App() {
                 src="https://streak-stats.demolab.com/?user=Baking-Soda-Chan&background=0D0D0F&border=C1121F&stroke=27272A&ring=E63946&fire=E63946&currStreakLabel=E63946&sideLabels=FFFFFF&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=A1A1AA"
                 alt="GitHub Contribution Streak"
                 className="h-auto max-h-[152px] max-w-full rounded"
-              />
-            </div>
-
-            <div className="pointer-events-auto w-full overflow-hidden rounded-lg bg-[#0D0D0F]/92" data-ui-card="true">
-              <img
-                src="/assets/jellyfish-contrib.svg"
-                alt="Kana Red Contribution Sea — Animated Jellyfish"
-                className="block h-auto w-full"
               />
             </div>
           </div>
